@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: marvin-voice-api
+    runtime: python
+    plan: starter          # free tier works for testing
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: MODEL_PATH
+        value: ./model.eim
+      - key: CONFIDENCE_THRESHOLD
+        value: "0.6"
+    # The .eim file must be committed to your repo (or downloaded at build time)
+    # See README for instructions
